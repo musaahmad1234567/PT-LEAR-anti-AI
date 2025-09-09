@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile PT LEAR Corporation - Components UI</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+
+    <!-- Preline UI Simulation: Menggunakan Tailwind CSS for clean, component-based design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for Preline-like effects */
+        .animated-fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body class="bg-white text-gray-900 font-sans">
+    <!-- Navbar Component -->
+    <header class="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <!-- Bagian kiri: Logo + menu -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <img class="h-8 w-auto" src="logo.png" alt="Logo PT LEAR Corporation" />
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-4">
+                            <a href="#hero"
+                                class="bg-gray-900 text-white px-3 py-2 rounded-md text-sm font-medium transition hover:bg-gray-700">Home</a>
+                            <a href="#about"
+                                class="text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition hover:bg-gray-700">Tentang</a>
+                            <a href="#services"
+                                class="text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition hover:bg-gray-700">Layanan</a>
+                            <a href="#team"
+                                class="text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition hover:bg-gray-700">Tim</a>
+                            <a href="#contact"
+                                class="text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition hover:bg-gray-700">Kontak</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bagian kanan: Tombol -->
+                <div class="flex items-center">
+                    <button
+                        class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition">
+                        Dapatkan Quote
+                    </button>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button"
+                        class="bg-gray-900 inline-flex items-center justify-center p-2 rounded-md text-white hover:text-gray-400 hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white"
+                        id="mobile-menu-button">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile menu -->
+        <div class="hidden md:hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-gray-900">
+                <a href="#hero"
+                    class="text-white px-3 py-2 rounded-md text-base font-medium hover:bg-gray-700 transition">Home</a>
+                <a href="#about"
+                    class="text-white px-3 py-2 rounded-md text-base font-medium hover:bg-gray-700 transition">Tentang</a>
+                <a href="#services"
+                    class="text-white px-3 py-2 rounded-md text-base font-medium hover:bg-gray-700 transition">Layanan</a>
+                <a href="#team"
+                    class="text-white px-3 py-2 rounded-md text-base font-medium hover:bg-gray-700 transition">Tim</a>
+                <a href="#contact"
+                    class="text-white px-3 py-2 rounded-md text-base font-medium hover:bg-gray-700 transition">Kontak</a>
+            </div>
+            <div class="pt-4 pb-3 border-t border-gray-700">
+                <div class="px-2 space-y-1">
+                    <button
+                        class="bg-blue-600 hover:bg-blue-700 text-white block px-3 py-2 rounded-md text-base font-medium w-full transition">Dapatkan
+                        Quote</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section Component -->
+    <section id="hero" class="bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+        <div class="max-w-7xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:px-8">
+            <div class="text-center animated-fade-in">
+                <h1 class="text-4xl font-extrabold sm:text-5xl md:text-6xl">PT LEAR Corporation</h1>
+                <p class="mt-3 max-w-md mx-auto text-lg text-gray-300 sm:text-xl md:mt-5 md:max-w-3xl">Menghadirkan
+                    Inovasi Interior Otomotif Global untuk Masa Depan Berkendara.</p>
+                <div class="mt-5 max-w-md mx-auto sm:flex sm:justify-center md:mt-8">
+                    <div class="rounded-md shadow">
+                        <a href="#contact"
+                            class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-blue-600 bg-white hover:bg-gray-50 transition">Hubungi
+                            Kami</a>
+                    </div>
+                    <div class="mt-3 rounded-md shadow sm:mt-0 sm:ml-3">
+                        <a href="#about"
+                            class="w-full flex items-center justify-center px-8 py-3 border border-white text-base font-medium rounded-md text-white bg-transparent hover:bg-gray-100 hover:text-gray-900 transition">Pelajari
+                            Lebih Lanjut</a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-10">
+                <img class="w-full max-w-4xl mx-auto rounded-lg shadow-lg hover-scale" src="lear.jpg"
+                    alt="Ilustrasi futuristic interior mobil dengan kursi ergonomis kulit, dashboard touchscreen bercahaya biru, dan sistem navigasi hologram yang menampilkan integrasi teknologi canggih untuk pengalaman berkendara premium" />
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section Component -->
+    <section id="about" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center animated-fade-in">
+                <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase">Tentang Kami</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Komitmen Terhadap Inovasi
+                </p>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
+                    PT LEAR Corporation telah menjadi pemimpin dalam penyediaan komponen interior otomotif sejak 1917,
+                    melayani jutaan kendaraan dengan fokus pada keamanan dan kenyamanan ramah lingkungan.
+                </p>
+            </div>
+            <div class="mt-10">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="hover-scale">
+                        <img class="rounded-lg shadow-lg" src="keren.png"
+                            alt="Tim insinyur bekerja di fasilitas produksi Lear dengan mesin presisi, komponen rantai pasokan untuk kursi mobil, dan elemen teknologi yang menunjukkan proses manufaktur modern dan berkelanjutan" />
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-lg leading-6 font-medium text-gray-900">Visi Kami</h3>
+                            <p class="mt-2 text-base text-gray-500">Menjadi yang terdepan dalam solusi interior
+                                berkembang yang mengubah cara orang berkendara.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg leading-6 font-medium text-gray-900">Misi Kami</h3>
+                            <p class="mt-2 text-base text-gray-500">Memproduksi komponen interior inovatif yang
+                                meningkatkan keselamatan, kenyamanan, dan efisiensi untuk semua kendaraan global.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section Component -->
+    <section id="services" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center animated-fade-in">
+                <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase">Layanan Kami</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Solusi Lengkap untuk Interior Otomotif
+                </p>
+            </div>
+            <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <div
+                    class="group relative bg-gray-50 p-6 focus-within:ring-2 focus-within:ring-inset focus-within:ring-blue-500 rounded-lg hover-scale">
+                    <div>
+                        <span class="rounded-lg inline-flex p-3 bg-blue-50">
+                            <svg class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M7 7h10m4 0h-4m0 5h4m-4 5h4M3 5v1m0 5v1m0 5v1M7 3h10a2 2 0 012 2v10a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z">
+                                </path>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="mt-8">
+                        <img class="rounded-lg w-full h-48 object-cover shadow-sm" src="kursi.png"
+                            alt="Komponen kursi mobil yang diproduksi dengan bahan kulit sintetis berkualitas tinggi, penyesuaian elektrik, dan desain ergonomis untuk kenyamanan maksimal dalam pengemudi mobil" />
+                        <h3 class="mt-4 text-lg font-medium">
+                            <a href="#" class="focus:outline-none">
+                                <span class="absolute inset-0" aria-hidden="true"></span>
+                                Desain Kursi Terdepan
+                            </a>
+                        </h3>
+                        <p class="mt-2 text-sm text-gray-500">
+                            Kursi ergonomis untuk penumpang modern dengan teknologi penyesuaian otomatis.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="group relative bg-gray-50 p-6 focus-within:ring-2 focus-within:ring-inset focus-within:ring-blue-500 rounded-lg hover-scale">
+                    <div>
+                        <span class="rounded-lg inline-flex p-3 bg-blue-50">
+                            <svg class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2l4-4M7.835 4.697a3.5 3.5 0 014.93.76l.25.25a3.5 3.5 0 002.47 1.03c1.64.48 3.59 1.12 3.59 1.96v3.69a3.5 3.5 0 01-2.47 3.31l-.25.25a3.5 3.5 0 01-4.93-.76l-.25-.25a3.5 3.5 0 00-2.47-1.03c-1.64-.48-3.59-1.12-3.59-1.96v-3.69a3.5 3.5 0 012.47-3.31l.25-.25z">
+                                </path>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="mt-8">
+                        <img class="rounded-lg w-full h-48 object-cover shadow-sm" src="tiang.avif"
+                            alt="Panel elektronik di dalam mobil dengan layar sentuh kontrol suara, pencahayaan ambien LED, dan teknologi integrasi smartphone yang menampilkan cocokkan antarmuka modern untuk pengalaman digital" />
+                        <h3 class="mt-4 text-lg font-medium">
+                            <a href="#" class="focus:outline-none">
+                                <span class="absolute inset-0" aria-hidden="true"></span>
+                                Sistem Elektronik Canggih
+                            </a>
+                        </h3>
+                        <p class="mt-2 text-sm text-gray-500">
+                            Integrasi AI untuk kontrol suara dan pencahayaan adaptif dalam kendaraan.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="group relative bg-gray-50 p-6 focus-within:ring-2 focus-within:ring-inset focus-within:ring-blue-500 rounded-lg hover-scale">
+                    <div>
+                        <span class="rounded-lg inline-flex p-3 bg-blue-50">
+                            <svg class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="mt-8">
+                        <img class="rounded-lg w-full h-48 object-cover shadow-sm" src="lingkungan.webp"
+                            alt="Bahan recyclable dan teknologi energi terbarukan digunakan dalam produksi interior otomotif, menampilkan graphql grafik proses lingkungan dan elemen hijau untuk keberlanjutan" />
+                        <h3 class="mt-4 text-lg font-medium">
+                            <a href="#" class="focus:outline-none">
+                                <span class="absolute inset-0" aria-hidden="true"></span>
+                                Inovasi Berkelanjutan
+                            </a>
+                        </h3>
+                        <p class="mt-2 text-sm text-gray-500">
+                            Solusi ramah lingkungan dengan bahan daur ulang dan teknologi hemat energi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-16 bg-gray-50">
+        <h2 class="text-3xl font-extrabold text-center text-gray-900 mb-8">Galeri Proyek Kami</h2>
+        <div class="carousel w-full">
+            <div id="item1" class="carousel-item w-full">
+                <img src="https://img.daisyui.com/images/stock/photo-1625726411847-8cbb60cc71e6.webp" class="w-full" />
+            </div>
+            <div id="item2" class="carousel-item w-full">
+                <img src="https://img.daisyui.com/images/stock/photo-1609621838510-5ad474b7d25d.webp" class="w-full" />
+            </div>
+            <div id="item3" class="carousel-item w-full">
+                <img src="https://img.daisyui.com/images/stock/photo-1414694762283-acccc27bca85.webp" class="w-full" />
+            </div>
+            <div id="item4" class="carousel-item w-full">
+                <img src="https://img.daisyui.com/images/stock/photo-1665553365602-b2fb8e5d1707.webp" class="w-full" />
+            </div>
+        </div>
+        <div class="flex w-full justify-center gap-2 py-2">
+            <a href="#item1" class="btn btn-xs">1</a>
+            <a href="#item2" class="btn btn-xs">2</a>
+            <a href="#item3" class="btn btn-xs">3</a>
+            <a href="#item4" class="btn btn-xs">4</a>
+        </div>
+    </section>
+
+    <!-- Team Section Component -->
+    <section id="team" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center animated-fade-in">
+                <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase">Tim Kami</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Bertemu Dengan Para Ahli
+                </p>
+            </div>
+            <div class="mt-10 grid grid-cols-1 gap-12 md:grid-cols-3 lg:grid-cols-4">
+                <div class="text-center group hover-scale">
+                    <img class="w-24 h-24 rounded-full mx-auto object-cover shadow-lg" src="ray.png"
+                        alt="Portret CEO pria dengan latar belakang kantor ekstrema yang elegan, menggunakan jas formal biru, senyum percaya diri, dan elemen leadership yang kuat" />
+                    <div class="mt-4">
+                        <div class="text-lg font-medium text-gray-900">Raymond Leonti</div>
+                        <div class="text-sm text-gray-500">CEO</div>
+                    </div>
+                </div>
+                <div class="text-center group hover-scale">
+                    <img class="w-24 h-24 rounded-full mx-auto object-cover shadow-lg" src="jane.png"
+                        alt="Portret Chief Engineer wanita dengan kacamata, sedang mengarah diagram teknis di papan tulis, mewakili inovasi teknik dalam otomotif" />
+                    <div class="mt-4">
+                        <div class="text-lg font-medium text-gray-900">Jane Doe</div>
+                        <div class="text-sm text-gray-500">Chief Engineer</div>
+                    </div>
+                </div>
+                <div class="text-center group hover-scale">
+                    <img class="w-24 h-24 rounded-full mx-auto object-cover shadow-lg" src="mike.png"
+                        alt="Portret Head of Innovation pria muda dengan tablet, dalam setting kreatif dengan prototype produk, menunjukkan semangat inovasi dan teknologi masa depan" />
+                    <div class="mt-4">
+                        <div class="text-lg font-medium text-gray-900">Mike Johnson</div>
+                        <div class="text-sm text-gray-500">Head of Innovation</div>
+                    </div>
+                </div>
+                <div class="text-center group hover-scale">
+                    <img class="w-24 h-24 rounded-full mx-auto object-cover shadow-lg" src="lisa.png"
+                        alt="Portret VP of Sales wanita dengan pakaian bisnis profesional, dengan grafik penjualan di dinding sebagai latar belakang, mewakili kemahiran penjualan dan pertumbuhan" />
+                    <div class="mt-4">
+                        <div class="text-lg font-medium text-gray-900">Lisa Wong</div>
+                        <div class="text-sm text-gray-500">VP of Sales</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section Component -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center animated-fade-in">
+                <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase">Kontak Kami</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Siap Membantu Anda
+                </p>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
+                    Hubungi kami untuk kolaborasi atau informasi lebih lanjut tentang solusi interior otomotif terdepan.
+                </p>
+            </div>
+            <div class="mt-10 max-w-lg mx-auto">
+                <form class="grid grid-cols-1 gap-6">
+                    <label class="block">
+                        <span class="text-gray-700">Nama Lengkap</span>
+                        <input type="text"
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                            placeholder="" />
+                    </label>
+                    <label class="block">
+                        <span class="text-gray-700">Email</span>
+                        <input type="email"
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                            placeholder="" />
+                    </label>
+                    <label class="block">
+                        <span class="text-gray-700">Pesan</span>
+                        <textarea
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                            rows="3"></textarea>
+                    </label>
+                    <button type="submit"
+                        class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition">
+                        Kirim Pesan
+                    </button>
+                </form>
+            </div>
+            <div class="mt-10 text-center">
+                <dl class="space-y-10 md:space-y-0 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-10">
+                    <div>
+                        <dt class="text-base font-medium text-gray-900">Alamat</dt>
+                        <dd class="mt-2 text-base text-gray-500">Jl. Otomotif Raya No. 123, Jakarta, Indonesia</dd>
+                    </div>
+                    <div>
+                        <dt class="text-base font-medium text-gray-900">Email & Telepon</dt>
+                        <dd class="mt-2 text-base text-gray-500">info@lear.co.id | +62-21-12345678</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Component -->
+    <footer class="bg-gray-900">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8">
+            <div class="xl:grid xl:grid-cols-3 xl:gap-8">
+                <div class="space-y-8 xl:col-span-1">
+                    <img class="h-10 w-auto" src="logo.png"
+                        alt="Logo PT LEAR Corporation dengan desain modern biru dan putih untuk footer" />
+                    <p class="text-gray-400 text-base">
+                        © 2023 PT LEAR Corporation. Semua hak dilindungi.
+                    </p>
+                </div>
+                <div class="mt-12 grid grid-cols-2 gap-8 xl:mt-0 xl:col-span-2">
+                    <div class="md:grid md:grid-cols-2 md:gap-8">
+                        <div>
+                            <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Tentang</h3>
+                            <ul role="list" class="mt-4 space-y-4">
+                                <li><a href="#"
+                                        class="text-base text-gray-300 hover:text-white transition">Perusahaan</a></li>
+                                <li><a href="#" class="text-base text-gray-300 hover:text-white transition">Blog</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-12 md:mt-0">
+                            <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Dukungan</h3>
+                            <ul role="list" class="mt-4 space-y-4">
+                                <li><a href="#" class="text-base text-gray-300 hover:text-white transition">Kontak
+                                        Kami</a></li>
+                                <li><a href="#" class="text-base text-gray-300 hover:text-white transition">Bantuan</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for mobile menu toggle -->
+    <script>
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+
+</html>
+</content>
+</create_file>
